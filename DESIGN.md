@@ -10,7 +10,7 @@ This file is the reference for anyone changing the site: designers, developers a
 
 Three ideas carry it:
 
-1. **The scan.** The name is *Scanner*. Our signature is a precise beam that turns a technical drawing into a photograph (hero), plus graduated bezel rings and inspection points (six-point check). Keep it restrained: one beam, fine lines, no sci-fi glow or HUD clutter.
+1. **The scan.** The name is *Scanner*. Our signature is a soft reveal that turns a technical drawing into a photograph (hero), plus graduated bezel rings and inspection points (six-point check). Keep it restrained: no visible beam line, no hard edges, no sci-fi glow or HUD clutter.
 2. **Navy rooms and light rooms.** The page alternates deliberately between deep navy "night" sections and cool, light "day" sections. Each section has its own identity, but all of them use the same tokens.
 3. **The watch is the hero.** Real product cut-outs from the store's catalogue, centred, large and well lit. Decoration never competes with the watch.
 
@@ -90,7 +90,7 @@ Rules:
 
 | # | Section | Ground | Identity |
 |---|---|---|---|
-| 1 | **Hero: "The Scan"** (`Hero.tsx`) | midnight | Line drawing of the watch, revealed as a photograph by a beam that spans *only the watch*. The readout fills in as it scans; four pieces rotate; you can scan with the pointer or by dragging. Bezel ring behind. Pausable. |
+| 1 | **Hero: "The Scan"** (`Hero.tsx`) | midnight | Line drawing of the watch, melting into the photograph through a soft, feathered mask that spans *only the watch and its shadow*, with no visible beam. The readout fills in as the reveal completes; four pieces rotate; you can scan with the pointer or by dragging. Bezel ring behind. Pausable. |
 | 2 | Proof strip | midnight | One slim band of trust facts. |
 | 3 | **Collector's Edit** | white | One tall feature card with two horizontal support cards, in a locked grid. Watches centred, never cropped. No hover scan line. |
 | 4 | **Shop by collection** | changes per collection | A list on the left. On the right, a *glass shelf*: three real watches standing on a hairline with reflections, and the stock count in outline type behind. The whole section takes each collection's ground (mist, sky, grey, navy, midnight). On mobile, a rail of cards. |
@@ -141,7 +141,7 @@ Rules:
   - No scan lines on cards (rejected).
   - No scroll hijacking beyond the Vault pin.
 - **Timing:**
-  - Any image a scan uncovers must already be decoded. The hero waits for `img.decode()` before scanning.
+  - Never reveal an image with a hard `clip-path` edge if it has a shadow or glow: use a feathered `mask-image`. Any image a reveal uncovers must already be decoded. The hero waits for `img.decode()` before scanning.
   - Anything that moves on its own for more than five seconds has a pause control.
 - **`prefers-reduced-motion`:** every animation has a static fallback.
 
@@ -169,7 +169,7 @@ Rules:
 | Draft 2 | "The Scan" hero approved. The Vault is the favourite section. |
 | Round 3 | Collector's Edit: watches centred, no golden hover scan line. Collections: arch windows removed and replaced by the glass shelf. Brands: redesigned from a type wall into the display tray. Sell & Trade, Boutique and Journal redesigned. |
 | Round 3 | Reviews: oversized quotes felt fake and were tiring to read. Replaced with the compact ribbon. Display sizes reduced site-wide. |
-| Round 3 | Hero glitch: the beam now spans only the watch and waits for images to decode. |
+| Round 3 | Hero glitch: the hard clip cut the photo's shadow into a dark sliding panel. The beam is removed; the reveal is now a feathered mask over the watch only, and it waits for images to decode. |
 | Round 3 | Added EUR alongside AED and USD, with flags in the header switcher. AED stays the base. |
 
 ---

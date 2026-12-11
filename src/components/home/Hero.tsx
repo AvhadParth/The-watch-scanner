@@ -27,8 +27,8 @@ const SPEC_AT = 70; // scan position (%) across the watch at which the readout f
 
 /**
  * The Scan. Each watch arrives as a technical drawing traced from its own photograph;
- * a beam passes across it and leaves the photograph behind. The readout fills in as
- * the beam crosses it. The pointer (or a horizontal drag on touch) takes over the beam.
+ * a soft reveal passes across it and leaves the photograph behind. The readout fills in as
+ * the reveal completes. The pointer (or a horizontal drag on touch) takes over the reveal.
  */
 export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inStock: number; fromPrice: number }) {
   const root = useRef<HTMLElement>(null);
@@ -114,7 +114,7 @@ export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inSt
             schedule();
           },
         })
-        // The beam runs back: the photograph returns to its drawing.
+        // The reveal runs back: the photograph returns to its drawing.
         .add(scanTo(0, { duration: s.scan > 5 ? 0.85 : 0.01, ease: "power2.in" }))
         .to(q(`[data-piece="${from}"]`), { opacity: 0, scale: 0.97, duration: 0.5, ease: "power2.in" }, ">-0.1")
         .to(q(`[data-word="${from}"]`), { yPercent: -16, opacity: 0, duration: 0.5, ease: "power2.in" }, "<")
@@ -178,7 +178,7 @@ export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inSt
         )
         .from(".hero-fade", { opacity: 0, y: 16, duration: 1, stagger: 0.08, ease: "power3.out" }, 0.6)
         .add(scanTo(100, { duration: 1.9 }), 1.35)
-        // Hold the beam at the edge of the watch until the photograph is decoded.
+        // Hold the reveal at the edge of the watch until the photograph is decoded.
         .addPause(1.3, () => {
           void ready(0).then(() => tl.current?.resume());
         });
@@ -212,7 +212,7 @@ export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inSt
     };
   }, [schedule]);
 
-  // The beam under your hand
+  // The reveal under your hand
   const pointerScan = (clientX: number) => {
     const el = root.current;
     const s = state.current;
@@ -225,9 +225,12 @@ export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inSt
       gsap.killTweensOf(s);
       quick.current = gsap.quickTo(s, "scan", { duration: 0.6, ease: "power3.out", onUpdate: apply });
     }
+    // The reveal runs from just left of the watch to just right of it (0.9 × its height, the box is 0.7 ×).
     const r = el.querySelector<HTMLElement>(".hero-watch")?.getBoundingClientRect();
     if (!r) return;
-    quick.current?.(gsap.utils.clamp(0, 100, ((clientX - r.left) / r.width) * 100));
+    const span = (r.width * 0.9) / 0.7;
+    const left = r.left + r.width / 2 - span / 2;
+    quick.current?.(gsap.utils.clamp(0, 100, ((clientX - left) / span) * 100));
   };
   const release = () => {
     const s = state.current;
@@ -238,7 +241,7 @@ export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inSt
     scanTo(100, { duration: 0.9, ease: "power3.out", onComplete: schedule });
   };
 
-  // The beam follows the hand only over the watch itself, so reading the copy or
+  // The reveal follows the hand only over the watch itself, so reading the copy or
   // reaching for a button never turns the photograph back into a drawing.
   const onPointerMove = (e: React.PointerEvent) => {
     const dial = root.current?.querySelector<HTMLElement>(".hero-dial")?.getBoundingClientRect();
@@ -292,7 +295,7 @@ export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inSt
         ))}
       </div>
 
-      {/* Stage: the drawing below, the photograph above, cut by the beam */}
+      {/* Stage: the drawing below, the photograph above, revealed by a soft edge */}
       <div className="hero-stage pointer-events-none absolute inset-x-0 top-0 select-none" aria-hidden="true">
         <div className="hero-dial absolute">
           <BezelRing numerals className="size-full opacity-50" />
@@ -325,12 +328,6 @@ export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inSt
           </div>
         ))}
 
-        {/* The beam */}
-        <div className="hero-beam absolute inset-y-0">
-          <span className="hero-beam-wake" />
-          <span className="hero-beam-line" />
-          <span className="hero-beam-tag spec tnum">Ref. {p.reference}</span>
-        </div>
       </div>
 
       {/* Copy, readout and selector */}
@@ -359,7 +356,7 @@ export function Hero({ pieces, inStock, fromPrice }: { pieces: HeroPiece[]; inSt
           </div>
         </div>
 
-        {/* Readout: fills in as the beam passes it */}
+        {/* Readout: fills in as the reveal completes */}
         <div className="hero-readout col-span-12 grid lg:col-span-3 lg:col-start-10">
           {pieces.map((piece, i) => (
             <div key={piece.handle} data-readout={i} className="hero-readout-group col-start-1 row-start-1" aria-hidden={i !== active}>

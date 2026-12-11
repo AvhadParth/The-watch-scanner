@@ -440,12 +440,13 @@ select.field-dark {
   aspect-ratio: 0.7;
   translate: -50% -50%;
 }
-/* The scan spans the watch only, never the empty room around it. */
+/* The reveal: a soft, feathered edge that spans the watch and its shadow only. No visible beam. */
 .hero {
-  --scan-x: calc(var(--watch-x) - var(--watch-h) * 0.35 + var(--scan) * var(--watch-h) * 0.007);
+  --scan-x: calc(var(--watch-x) - var(--watch-h) * 0.45 + var(--scan) * var(--watch-h) * 0.009);
+  --scan-feather: calc(var(--watch-h) * 0.12);
 }
 .hero-photo {
-  clip-path: inset(0 calc(100% - var(--scan-x)) 0 0);
+  mask-image: linear-gradient(90deg, #000 calc(var(--scan-x) - var(--scan-feather)), transparent var(--scan-x));
 }
 .hero-readout-group {
   visibility: hidden;
@@ -488,42 +489,6 @@ select.field-dark {
 }
 .hero[data-read="true"] a.hero-read {
   transition-delay: 0.14s;
-}
-.hero-beam {
-  left: var(--scan-x);
-  width: 0;
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  opacity: clamp(0, min(var(--scan), calc(100 - var(--scan))) / 10, 1);
-}
-.hero-beam-line {
-  position: absolute;
-  inset-block: 0;
-  left: -0.5px;
-  width: 1px;
-  background: linear-gradient(to bottom, transparent 4%, rgb(214 226 248 / 0.85) 24%, #fff 50%, rgb(214 226 248 / 0.85) 76%, transparent 96%);
-  box-shadow: 0 0 14px 1px rgb(150 185 255 / 0.55);
-}
-.hero-beam-wake {
-  position: absolute;
-  inset-block: 0;
-  right: 0;
-  width: calc(var(--watch-h) * 0.3);
-  background: linear-gradient(90deg, transparent, rgb(150 185 255 / 0.07));
-}
-.hero-beam-tag {
-  position: absolute;
-  top: calc(var(--watch-y) - var(--watch-h) / 2 + 1rem);
-  left: 0;
-  /* rides on the right of the beam, crossing to its left as the beam reaches the far edge */
-  margin-left: calc(0.75rem - var(--scan) * 0.015rem);
-  translate: calc(var(--scan) * -1%) 0;
-  white-space: nowrap;
-  padding: 0.3rem 0.65rem;
-  border: 1px solid rgb(247 247 245 / 0.22);
-  border-radius: 999px;
-  background: rgb(0 16 48 / 0.55);
-  color: rgb(247 247 245 / 0.85);
-  font-size: 0.6875rem;
 }
 .hero-grid {
   padding-top: var(--stage-h);
